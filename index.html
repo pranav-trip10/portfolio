@@ -131,29 +131,24 @@
     footer { text-align: center; padding: 1rem 0 2.5rem; font-family: var(--fm); font-size: .78rem; color: var(--muted); }
 
     /* Phone Mode Layout */
-    html[data-view="phone"] .wrap { max-width: 430px; padding: 0 1rem; }
-    html[data-view="phone"] .hdr { flex-direction: column; align-items: flex-start; gap: .65rem; padding: .85rem 0; }
-    html[data-view="phone"] .hdr-right { width: 100%; margin-left: 0; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
-    html[data-view="phone"] .nav { width: 100%; justify-content: space-between; }
-    html[data-view="phone"] .tab { flex: 1; text-align: center; padding: .48rem .5rem; font-size: .8rem; }
-    html[data-view="phone"] .hdr-actions { width: 100%; }
-    html[data-view="phone"] .theme-btn { flex: 1; font-size: .78rem; padding: .48rem .6rem; }
-    html[data-view="phone"] main { padding: 2rem 0 4rem; }
-    html[data-view="phone"] .hero,
-    html[data-view="phone"] .card,
-    html[data-view="phone"] .detail { padding: 1.5rem 1.25rem; }
-    html[data-view="phone"] .hero,
-    html[data-view="phone"] .skills,
-    html[data-view="phone"] .bubbles,
-    html[data-view="phone"] .detail-split,
-    html[data-view="phone"] .mgroup.cols-2,
-    html[data-view="phone"] .mgroup.cols-3 { grid-template-columns: 1fr; }
-    html[data-view="phone"] .hero { gap: 1.75rem; }
-    html[data-view="phone"] .shot { max-width: 260px; margin: 0 auto; width: 100%; }
-    html[data-view="phone"] .pane-box { height: 380px; }
-    html[data-view="phone"] .contact { flex-direction: column; gap: 1rem; overflow-x: visible; }
-    html[data-view="phone"] .contact div { white-space: normal; }
-    html[data-view="phone"] .frame { height: 480px; }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 1rem; }
+      .hdr { flex-direction: column; align-items: flex-start; gap: .65rem; padding: .85rem 0; }
+      .hdr-right { width: 100%; margin-left: 0; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+      .nav { width: 100%; justify-content: space-between; }
+      .tab { flex: 1; text-align: center; padding: .48rem .5rem; font-size: .8rem; }
+      .hdr-actions { width: 100%; }
+      .theme-btn { flex: 1; font-size: .78rem; padding: .48rem .6rem; }
+      main { padding: 2rem 0 4rem; }
+      .hero, .card, .detail { padding: 1.5rem 1.25rem; }
+      .hero, .skills, .bubbles, .detail-split, .mgroup.cols-2, .mgroup.cols-3 { grid-template-columns: 1fr; }
+      .hero { gap: 1.75rem; }
+      .shot { max-width: 260px; margin: 0 auto; width: 100%; }
+      .pane-box { height: 380px; }
+      .contact { flex-direction: column; gap: 1rem; overflow-x: visible; }
+      .contact div { white-space: normal; }
+      .frame { height: 480px; }
+    }
 
     @media (max-width: 1024px) {
       .bubbles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -193,7 +188,6 @@
         </nav>
         <div class="hdr-actions">
           <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle dark mode">Dark Mode</button>
-          <button class="theme-btn" type="button" id="view-toggle" aria-label="Switch to phone mode" title="Toggle phone mode">Phone Mode</button>
         </div>
       </div>
     </div>
@@ -468,19 +462,6 @@
     applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
     themeBtn.addEventListener('click', () => {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-
-    const viewBtn = document.getElementById('view-toggle');
-    function applyView(view) {
-      const isPhone = view === 'phone';
-      document.documentElement.setAttribute('data-view', isPhone ? 'phone' : 'laptop');
-      viewBtn.textContent = isPhone ? 'Laptop Mode' : 'Phone Mode';
-      viewBtn.setAttribute('aria-label', isPhone ? 'Switch to laptop mode' : 'Switch to phone mode');
-      localStorage.setItem('view', isPhone ? 'phone' : 'laptop');
-    }
-    applyView(localStorage.getItem('view') === 'phone' ? 'phone' : 'laptop');
-    viewBtn.addEventListener('click', () => {
-      applyView(document.documentElement.getAttribute('data-view') === 'phone' ? 'laptop' : 'phone');
     });
 
     const TABS = new Set(['home','projects','info']);
